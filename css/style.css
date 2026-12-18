@@ -1,0 +1,382 @@
+/* Simon Ducouret · menuisier agenceur à Marseille
+   Charte graphique : gris pierre, noir ébène, vert sauge, vert sous-bois ;
+   Playfair Display pour les titres, Montserrat pour les textes. */
+
+:root {
+  --pierre: #f1f1e9;        /* fond */
+  --pierre-clair: #f8f8f3;  /* champs du formulaire */
+  --ebene: #232323;         /* texte */
+  --sauge: #a9b497;         /* logo, touches */
+  --sous-bois: #5a664d;     /* titres, liens */
+  --gris: #5f615a;          /* texte secondaire */
+  --filet: #d8dacb;
+  --contour: #b9bcab;
+
+  --titres: "Playfair Display", "Times New Roman", Georgia, serif;
+  --texte: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --marge: clamp(1.25rem, 4.5vw, 3.5rem);
+  --largeur: 72rem;
+  --espace: clamp(3.5rem, 9vw, 7rem);
+  --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--pierre); color: var(--ebene);
+  font: 400 1rem/1.65 var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+p, figure { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--titres); font-weight: 400; line-height: 1.12;
+  color: var(--sous-bois); text-wrap: balance;
+}
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+
+:focus-visible { outline: 2px solid var(--sous-bois); outline-offset: 3px; }
+
+.cadre { width: min(100% - 2 * var(--marge), var(--largeur)); margin-inline: auto; }
+
+.evitement {
+  position: absolute; left: var(--marge); top: -4rem; z-index: 30;
+  padding: 0.6rem 1rem; background: var(--ebene); color: var(--pierre);
+}
+.evitement:focus { top: 0.5rem; }
+
+.bandeau-maquette {
+  padding: 0.45rem 1rem; background: #e4e6da; color: var(--gris);
+  font-size: 0.8rem; line-height: 1.3; text-align: center;
+}
+
+/* Flèche dessinée, reprise dans les liens et la visionneuse */
+.fleche {
+  display: inline-block; flex: none;
+  width: 1.1em; height: 0.7em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.25s var(--courbe);
+}
+.fleche-retour { transform: scaleX(-1); }
+
+.lien-fleche {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  color: var(--sous-bois); font-weight: 500; text-decoration: none;
+}
+.lien-fleche:hover { text-decoration: underline; }
+.lien-fleche:hover .fleche { transform: translateX(0.25em); }
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--pierre);
+  transition: transform 0.35s var(--courbe);
+}
+/* S'efface quand on descend, revient dès qu'on remonte : le menu reste à portée. */
+.entete.cachee { transform: translateY(-101%); }
+.entete:focus-within { transform: none; }
+
+.entete-cadre {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.6rem 2rem; padding-block: 1.05rem;
+}
+
+.marque { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.marque-nom {
+  font: 600 0.86rem/1 var(--texte); letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--sous-bois);
+}
+/* Le pic-vert du logo : l'image sert de masque, la couleur vient de la charte. */
+.pic {
+  display: block; flex: none; width: 2.5rem; aspect-ratio: 1;
+  background: var(--sauge);
+  -webkit-mask: url("../img/logo-masque.png") center / contain no-repeat;
+  mask: url("../img/logo-masque.png") center / contain no-repeat;
+  transform-origin: 58% 78%;
+}
+
+.menu { display: flex; flex-wrap: wrap; gap: 0.2rem clamp(1.1rem, 2.6vw, 2.25rem); font-size: 0.95rem; }
+.menu a {
+  padding-block: 0.35rem; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s var(--courbe);
+}
+.menu a:hover, .menu a[aria-current] { background-size: 100% 1px; }
+
+/* ---------- Accueil ---------- */
+
+.ouverture { padding-top: clamp(1.25rem, 3.5vw, 2.75rem); }
+.ouverture h1, .page-titre, .fiche h1 { font-size: clamp(2.25rem, 5.4vw, 3.75rem); letter-spacing: -0.01em; }
+.chapo { margin-top: 0.9rem; max-width: 42rem; font-size: clamp(1.02rem, 1.5vw, 1.15rem); }
+
+.ouverture-photo { display: block; margin-top: clamp(1.5rem, 3.5vw, 2.5rem); overflow: hidden; background: var(--filet); }
+.ouverture-photo img { width: 100%; }
+.ouverture .lien-fleche { margin-top: 1.25rem; }
+
+.section { padding-top: var(--espace); scroll-margin-top: 1rem; }
+
+/* Vignettes : la photo et le titre ouvrent la fiche du projet. */
+.cartes { display: grid; gap: clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem); }
+.carte { display: block; text-decoration: none; }
+.carte-photo { display: block; overflow: hidden; background: var(--filet); }
+.carte-photo img { width: 100%; transition: transform 0.9s var(--courbe); }
+.carte-titre {
+  display: block; margin-top: 0.9rem;
+  font: 400 clamp(1.4rem, 2.3vw, 1.75rem)/1.2 var(--titres); color: var(--sous-bois);
+}
+.carte-lieu { display: block; margin-top: 0.25rem; font-size: 0.92rem; }
+.carte:hover img { transform: scale(1.03); }
+.carte:hover .carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+.savoir { display: grid; gap: 1.25rem 3rem; }
+.savoir p { max-width: 44rem; font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.6; }
+
+.a-propos { display: grid; gap: 1.75rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.a-propos figure { overflow: hidden; background: var(--filet); }
+.a-propos img { width: 100%; }
+.a-propos p { margin-top: 1.1rem; max-width: 32rem; font-size: 1.05rem; }
+
+/* « Parlons de votre projet » : fin de parcours, vers le formulaire */
+.appel { margin-top: var(--espace); padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--filet); }
+.appel h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.appel h2 a { text-decoration: none; }
+.appel h2 .fleche { width: 0.8em; height: 0.5em; margin-left: 0.2em; }
+.appel h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.appel h2 a:hover .fleche { transform: translateX(0.2em); }
+.appel p { margin-top: 0.9rem; color: var(--gris); }
+
+/* ---------- Pied de page ---------- */
+
+.pied { border-top: 1px solid var(--filet); padding-block: clamp(2.5rem, 5vw, 3.5rem) 2rem; font-size: 0.92rem; }
+.pied-grille { display: grid; gap: 2rem 3rem; }
+.pied h2 {
+  margin-bottom: 0.9rem;
+  font: 600 0.78rem/1 var(--texte); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.pied li + li { margin-top: 0.4rem; }
+.pied-mot { margin-top: 0.9rem; }
+.pied-bas { margin-top: 2.5rem; color: var(--gris); font-size: 0.85rem; }
+
+.a-completer { padding: 0.05em 0.35em; background: #ece3b3; color: inherit; font-size: 0.92em; }
+
+/* ---------- Galerie ---------- */
+
+.page-titre { padding-top: clamp(1.25rem, 3.5vw, 2.75rem); }
+.galerie { margin-top: clamp(1.75rem, 4vw, 3rem); }
+
+/* ---------- Fiche projet ---------- */
+
+.fiche { padding-top: clamp(1.25rem, 3.5vw, 2.75rem); }
+.fiche-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.8rem; font-size: 1.02rem; }
+.fiche-meta span + span::before { content: "/"; margin-right: 0.9rem; color: var(--gris); }
+
+/* Sur téléphone : les photos entières, en une colonne. */
+.vues { display: grid; gap: clamp(0.9rem, 1.6vw, 1.25rem); margin-top: clamp(1.75rem, 4.5vw, 3.25rem); }
+.vues-cote { display: grid; gap: clamp(0.9rem, 1.6vw, 1.25rem); }
+.vue { display: block; overflow: hidden; background: var(--filet); cursor: zoom-in; }
+.vue img { width: 100%; }
+
+.fiche-suite {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1.5rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--filet);
+}
+.fiche-suite a { color: var(--sous-bois); font-weight: 500; text-decoration: none; }
+.fiche-suite a:hover { text-decoration: underline; }
+.retour { display: inline-flex; align-items: center; gap: 0.6em; }
+.retour:hover .fleche { transform: scaleX(-1) translateX(0.25em); }
+.suivant { margin-left: auto; text-align: right; }
+.suivant strong { display: block; margin-top: 0.15rem; font: 400 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 var(--titres); }
+.suivant .fleche { width: 0.8em; height: 0.5em; margin-left: 0.15em; }
+.suivant:hover .fleche { transform: translateX(0.2em); }
+
+/* ---------- Visionneuse plein écran ---------- */
+
+.visionneuse {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #1b1c18; color: var(--pierre);
+}
+.visionneuse::backdrop { background: #1b1c18; }
+.visionneuse[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: fondu 0.25s both; }
+.visionneuse figure { display: grid; place-items: center; min-height: 0; padding: 3.75rem 1rem 0; }
+.visionneuse img { width: auto; max-width: 100%; max-height: calc(100dvh - 8.5rem); object-fit: contain; transition: opacity 0.3s; }
+.visionneuse img.charge { opacity: 0; transition: none; }
+.visionneuse-bas {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem var(--marge) 1.25rem; font-size: 0.92rem;
+}
+.visionneuse-nav { display: flex; align-items: center; gap: 0.5rem; }
+.visionneuse-nav[hidden] { display: none; }
+.visionneuse button {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: transparent; color: inherit; border: 1px solid #6a6d62; border-radius: 2px;
+  font: inherit; cursor: pointer;
+}
+.visionneuse button:hover { border-color: var(--pierre); }
+.visionneuse :focus-visible { outline-color: var(--pierre); }
+.visionneuse-fermer { position: absolute; top: 0.75rem; right: var(--marge); }
+.visionneuse-avant .fleche { transform: scaleX(-1); }
+.croix { position: relative; width: 1rem; height: 1rem; }
+.croix::before, .croix::after {
+  content: ""; position: absolute; left: 50%; top: -15%; width: 1.5px; height: 130%; background: currentColor;
+}
+.croix::before { transform: rotate(45deg); }
+.croix::after { transform: rotate(-45deg); }
+
+/* ---------- Contact ---------- */
+
+.contact-tete { max-width: 46rem; }
+.contact-grille { display: grid; gap: 3rem clamp(2.5rem, 6vw, 5rem); margin-top: clamp(2rem, 5vw, 3.5rem); padding-bottom: var(--espace); }
+
+.formulaire { display: grid; gap: 1.5rem; }
+.champs-2 { display: grid; gap: 1.5rem 1.25rem; }
+.champ { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.champ[hidden] { display: none; }
+label, legend { padding: 0; font-size: 0.95rem; font-weight: 500; }
+.facultatif, .aide { color: var(--gris); font-size: 0.88rem; font-weight: 400; }
+
+input[type="text"], input[type="tel"], input[type="email"], textarea {
+  width: 100%; padding: 0.75rem 0.85rem;
+  font: inherit; color: inherit;
+  background: var(--pierre-clair); border: 1px solid var(--contour); border-radius: 2px;
+}
+textarea { min-height: 11rem; resize: vertical; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sous-bois); outline-offset: 1px; border-color: var(--sous-bois); }
+
+.reponse { gap: 0.9rem; }
+.choix { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choix label { position: relative; font-weight: 400; }
+.choix input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: block; padding: 0.55rem 1.05rem; border: 1px solid var(--contour); border-radius: 2px; transition: background 0.2s, color 0.2s; }
+.choix input:checked + span { background: var(--sous-bois); border-color: var(--sous-bois); color: var(--pierre); }
+.choix input:focus-visible + span { outline: 2px solid var(--sous-bois); outline-offset: 3px; }
+
+input[type="file"] { width: 100%; font: inherit; font-size: 0.92rem; }
+input[type="file"]::file-selector-button {
+  margin-right: 0.9rem; padding: 0.55rem 0.95rem;
+  font: inherit; color: var(--ebene);
+  background: transparent; border: 1px solid var(--contour); border-radius: 2px; cursor: pointer;
+}
+
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.bouton {
+  padding: 0.95rem 2.4rem;
+  font: 500 1rem/1 var(--texte); color: var(--pierre);
+  background: var(--ebene); border: 1px solid var(--ebene); border-radius: 2px; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.bouton:hover { background: var(--sous-bois); border-color: var(--sous-bois); }
+.bouton:active { transform: translateY(1px); }
+.bouton[disabled] { opacity: 0.6; cursor: progress; }
+
+.erreur { color: #8a2b1d; }
+
+.a-cote { display: grid; gap: 1rem; align-content: start; }
+.coordonnees { display: grid; gap: 0.4rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--filet); }
+
+.merci {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--pierre-clair); border: 1px solid var(--filet);
+  scroll-margin-top: 6rem;
+}
+.merci h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.merci p { margin-top: 0.8rem; }
+.merci h2 { margin-top: 1rem; }
+.merci > :first-child { margin-top: 0; }
+.note { color: var(--gris); font-size: 0.9rem; }
+
+/* ---------- Pages de texte ---------- */
+
+.texte { padding-bottom: var(--espace); }
+.texte > * { max-width: 44rem; }
+.texte h2 { margin-top: 2.75rem; font-size: 1.6rem; scroll-margin-top: 6rem; }
+.texte p { margin-top: 0.9rem; }
+
+/* ---------- Mouvement ---------- */
+
+@keyframes fondu { from { opacity: 0; } }
+@keyframes parait { from { opacity: 0; transform: translateY(0.7rem); } }
+@keyframes leve {
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.06); }
+  to { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+@keyframes toc {
+  0%, 30%, 60%, 100% { transform: rotate(0); }
+  15%, 45%, 75% { transform: rotate(-11deg); }
+}
+
+.marque:hover .pic, .pic.toque { animation: toc 0.62s ease-in-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+}
+
+/* Arrivée sur une page : le titre puis le texte, puis la photo qui se lève. */
+.anime .entree { animation: parait 0.8s var(--courbe) backwards; animation-delay: calc(var(--e, 0) * 110ms + 60ms); }
+.anime .ouverture-photo img { animation: leve 1.2s var(--courbe) 0.25s backwards; }
+/* Au défilement : chaque photo se lève quand elle entre à l'écran. */
+.anime .a-voir:not(.vu) img { clip-path: inset(100% 0 0 0); }
+.anime .a-voir.vu img { animation: leve 1s var(--courbe) backwards; animation-delay: calc(var(--i, 0) * 110ms); }
+.anime .merci { animation: parait 0.6s var(--courbe) both; }
+
+/* ---------- Écrans larges ---------- */
+
+@media (min-width: 36rem) {
+  .champs-2 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 48rem) {
+  /* L'ouverture garde le titre au-dessus et recadre la photo sur l'îlot. */
+  /* Hauteur réglée pour que le lien « Découvrir les réalisations » reste visible sous la photo. */
+  .ouverture-photo img { height: clamp(22rem, 100vh - 21.5rem, 46rem); object-fit: cover; object-position: 50% 78%; }
+
+  .cartes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cartes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cartes-2 .carte-photo img { aspect-ratio: 25 / 16; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+  .cartes-3 .carte-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+
+  .a-propos { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .pied-grille { grid-template-columns: 1.3fr 1.3fr 1fr; }
+
+  /* Fiche : la vue d'ensemble à gauche, les détails en colonne à droite, le tout visible d'un seul regard.
+     Les photos sont recadrées pour tenir dans cette hauteur ; un clic les ouvre en entier. */
+  .vues { --haut: clamp(26rem, min(100vh - 6rem, 62vw), 52rem); }
+  .vues-3 { grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr); height: var(--haut); }
+  .vues-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); height: var(--haut); }
+  .vues-cote { grid-template-rows: repeat(2, minmax(0, 1fr)); min-height: 0; }
+  .vues-3 .vue, .vues-2 .vue { min-height: 0; }
+  .vues-3 .vue img, .vues-2 .vue img { height: 100%; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+  .vues-1 .vue { width: fit-content; }
+  .vues-1 .vue img { width: auto; max-height: clamp(30rem, 100vh - 6rem, 56rem); }
+}
+
+@media (min-width: 60rem) {
+  .savoir { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .contact-grille { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+
+/* ---------- Téléphone ---------- */
+
+/* Sous 43rem le menu passe sous le logo, sur toute la largeur : les quatre entrées restent visibles, Contact compris. */
+@media (max-width: 43rem) {
+  .entete-cadre { padding-block: 0.8rem 0.55rem; }
+  .pic { width: 2.1rem; }
+  .menu { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0.6rem; font-size: clamp(0.75rem, 3.6vw, 0.92rem); white-space: nowrap; }
+}
