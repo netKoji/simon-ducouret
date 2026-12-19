@@ -1,0 +1,465 @@
+/* Simon Ducouret · menuisier agenceur à Marseille · variante
+   Charte du brief : fond gris pierre, texte noir ébène, touches de vert ; Playfair Display pour les titres,
+   Montserrat pour les textes.
+   Mise en page dans l'esprit des sites cités par Simon : une grande photo d'un bord à l'autre en ouverture,
+   des photos entières et grandes, beaucoup d'air, des fiches projets à la manière de Fred Fabric.
+   Le mouvement, discret, est regroupé en fin de fichier (section « Mouvement ») ; il ne s'active qu'avec js/mouvement.js. */
+
+:root {
+  --pierre: #f1f1e9;       /* fond */
+  --pierre-2: #e8e8de;     /* pied de page, photos en attente */
+  --ebene: #232323;        /* texte */
+  --gris: #66665f;         /* texte secondaire */
+  --sous-bois: #5a664d;    /* logo, libellés, survol */
+  --filet: rgba(35, 35, 35, 0.14);
+  --trait: rgba(35, 35, 35, 0.42);
+
+  --titres: "Playfair Display", "Times New Roman", Georgia, serif;
+  --texte: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --marge: clamp(1.25rem, 4vw, 3.5rem);
+  --largeur: 90rem;
+  --espace: clamp(5rem, 11vw, 9.5rem);
+  --colonnes: clamp(1.5rem, 4.5vw, 5rem); /* entre deux colonnes de photos */
+  --doux: cubic-bezier(0.22, 0.8, 0.24, 1); /* départ franc, arrivée très lente */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--pierre); }
+
+body {
+  margin: 0;
+  background: var(--pierre); color: var(--ebene);
+  font: 400 1rem/1.7 var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.2s; }
+p, figure, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+h1, h2 { margin: 0; font-family: var(--titres); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.08; }
+
+::selection { background: var(--ebene); color: var(--pierre); }
+:focus-visible { outline: 2px solid var(--sous-bois); outline-offset: 4px; }
+
+.cadre { width: min(100% - 2 * var(--marge), var(--largeur)); margin-inline: auto; }
+
+.evitement {
+  position: absolute; left: var(--marge); top: -4rem; z-index: 40;
+  padding: 0.6rem 1rem; background: var(--ebene); color: var(--pierre);
+}
+.evitement:focus { top: 0.5rem; }
+
+.bandeau-maquette {
+  padding: 0.45rem 1rem; background: var(--pierre-2); color: var(--gris);
+  font-size: 0.78rem; line-height: 1.3; text-align: center;
+}
+
+/* Petits libellés en capitales */
+.etiquette, .fiche-meta dt, .pied h2 {
+  display: block;
+  font: 500 0.7rem/1.4 var(--texte); letter-spacing: 0.18em; text-transform: uppercase; color: var(--sous-bois);
+}
+
+/* Flèche dessinée, reprise dans les liens et la visionneuse */
+.fleche {
+  display: inline-block; flex: none;
+  width: 1.1em; height: 0.7em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fleche-retour { transform: scaleX(-1); }
+
+/* Lien en petites capitales, souligné d'un trait fin */
+.lien, .retour {
+  display: inline-flex; align-items: center; gap: 0.75em;
+  font: 500 0.72rem/1.3 var(--texte); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+}
+.lien { padding-bottom: 0.4rem; border-bottom: 1px solid var(--trait); transition: color 0.2s, border-color 0.2s; }
+.lien:hover { color: var(--sous-bois); border-color: var(--sous-bois); }
+.retour:hover { color: var(--sous-bois); }
+
+/* ---------- En-tête ---------- */
+
+.entete { background: var(--pierre); border-bottom: 1px solid var(--filet); }
+.entete-cadre {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.6rem 2rem; padding-block: 1rem;
+}
+
+.marque { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.marque-nom { font: 600 0.78rem/1 var(--texte); letter-spacing: 0.16em; text-transform: uppercase; }
+/* Le pic-vert du logo : l'image sert de masque, la couleur vient de la charte. */
+.pic {
+  display: block; flex: none; width: 2.3rem; aspect-ratio: 1;
+  background: var(--sous-bois);
+  -webkit-mask: url("../img/logo-masque.png") center / contain no-repeat;
+  mask: url("../img/logo-masque.png") center / contain no-repeat;
+}
+
+.menu { display: flex; flex-wrap: wrap; gap: 0.2rem clamp(1.25rem, 2.6vw, 2.5rem); font-size: 0.92rem; }
+.menu a { padding-block: 0.5rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.menu a:hover { color: var(--sous-bois); }
+.menu a[aria-current] { border-color: currentColor; }
+
+/* ---------- Accueil : ouverture ---------- */
+
+.ouverture-texte { padding-block: clamp(2.25rem, 5.5vw, 4rem) clamp(1.75rem, 3.5vw, 2.5rem); }
+.ouverture h1 { max-width: 13em; }
+.chapo { margin-top: 0.9rem; max-width: 30rem; font-size: 1.05rem; color: var(--gris); }
+
+/* La photo d'ouverture, d'un bord à l'autre de l'écran */
+.plein { display: block; background: var(--pierre-2); }
+.plein img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+.ouverture-bas {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem;
+  margin-top: 1rem; font-size: 0.86rem; color: var(--gris);
+}
+.ouverture-bas .lien { color: var(--ebene); }
+
+/* ---------- Accueil : quelques réalisations ---------- */
+
+.selection { padding-top: var(--espace); }
+.rang-titre {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+.rang-titre h2, .page-titre { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; }
+
+.paires { display: grid; gap: clamp(3.5rem, 8vw, 7rem); }
+.paire { display: grid; gap: 1.1rem; text-decoration: none; }
+/* Les deux photos entières, à la même hauteur : chacune prend une largeur proportionnelle à la sienne. */
+.paire-photos { display: flex; gap: clamp(0.5rem, 1vw, 0.9rem); }
+.paire-photos > span { flex: var(--r) 1 0%; min-width: 0; background: var(--pierre-2); }
+.paire-photos img { width: 100%; height: 100%; object-fit: cover; }
+.paire-texte { display: grid; justify-items: start; gap: 0.2rem; }
+.paire-titre { font: 400 clamp(1.4rem, 2.1vw, 1.75rem)/1.2 var(--titres); transition: color 0.2s; }
+.paire-lieu { font-size: 0.88rem; color: var(--gris); }
+.paire-voir {
+  display: inline-flex; align-items: center; gap: 0.75em; margin-top: 0.9rem;
+  font: 500 0.72rem/1.3 var(--texte); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.paire:hover .paire-titre, .paire:hover .paire-voir { color: var(--sous-bois); }
+
+/* ---------- Accueil : savoir-faire, à propos ---------- */
+
+.bloc { display: grid; gap: 1.25rem; padding-top: var(--espace); }
+.enonce { max-width: 32em; font: 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.55 var(--titres); text-wrap: pretty; }
+.signature { margin-top: 1.25rem; font-size: 0.88rem; color: var(--gris); }
+.bloc figure { width: min(100%, 26rem); margin-top: 1rem; background: var(--pierre-2); }
+
+/* ---------- « Parlons de votre projet » ---------- */
+
+.appel { margin-top: var(--espace); padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--filet); }
+.appel h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; }
+.appel h2 a { text-decoration: none; }
+.appel h2 a:hover { color: var(--sous-bois); }
+.appel h2 .fleche { width: 0.7em; height: 0.45em; margin-left: 0.15em; vertical-align: 0.12em; }
+.appel p { margin-top: 0.7rem; color: var(--gris); }
+
+/* ---------- Pied de page ---------- */
+
+.pied { background: var(--pierre-2); padding-block: clamp(3rem, 6vw, 4.5rem) 1.75rem; font-size: 0.9rem; }
+.pied-grille { display: grid; gap: 2.25rem 3rem; }
+.pied h2 { margin-bottom: 0.9rem; }
+.pied li + li { margin-top: 0.4rem; }
+.pied a { text-decoration: none; }
+.pied a:hover { color: var(--sous-bois); }
+.pied-mot { margin-top: 1rem; color: var(--gris); }
+.pied-bas { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.2rem; border-top: 1px solid var(--filet); color: var(--gris); font-size: 0.82rem; }
+
+.a-completer { padding: 0.05em 0.4em; background: #ece3b3; color: var(--ebene); font-size: 0.92em; }
+
+/* ---------- Réalisations ---------- */
+
+.page-titre { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4.5vw, 3.25rem); }
+.grille { display: grid; gap: clamp(3rem, 6vw, 5.5rem) var(--colonnes); }
+.carte { display: block; text-decoration: none; }
+.carte-photo { display: block; background: var(--pierre-2); }
+.carte-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--cadrage, 50% 50%); }
+.carte-titre { display: block; margin-top: 1rem; font: 400 clamp(1.3rem, 1.9vw, 1.6rem)/1.2 var(--titres); transition: color 0.2s; }
+.carte-lieu { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--gris); }
+.carte:hover .carte-titre { color: var(--sous-bois); }
+
+/* ---------- Fiche projet ---------- */
+
+.fiche-tete { padding-top: clamp(1.5rem, 3.5vw, 2.5rem); }
+.fiche-fil { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.fiche-ligne { display: grid; gap: 1.75rem; }
+.fiche-meta { display: grid; gap: 0.8rem; align-content: start; }
+.fiche-meta div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--filet); }
+.fiche-meta dt { padding-top: 0.25rem; }
+
+/* Sur téléphone : les photos entières, l'une sous l'autre, dans l'ordre. */
+.vues { display: grid; gap: 0.75rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.vue { display: block; background: var(--pierre-2); cursor: zoom-in; }
+.vue img { width: 100%; }
+
+/* Projet précédent, projet suivant */
+.voisins {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem 2rem;
+  margin-top: var(--espace); padding-top: 1.5rem; border-top: 1px solid var(--filet);
+}
+.voisin { display: flex; align-items: center; gap: 1rem; max-width: 48%; text-decoration: none; }
+.voisin-suivant { margin-left: auto; text-align: right; }
+.voisin-titre { display: block; margin-top: 0.35rem; font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.2 var(--titres); transition: color 0.2s; }
+.voisin:hover .voisin-titre, .voisin:hover .fleche { color: var(--sous-bois); }
+.fiche + .appel { margin-top: clamp(3.5rem, 8vw, 6rem); }
+
+/* ---------- Visionneuse plein écran ---------- */
+
+@keyframes fondu { from { opacity: 0; } }
+
+.visionneuse {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--pierre); color: var(--ebene);
+}
+.visionneuse::backdrop { background: var(--pierre); }
+.visionneuse[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: fondu 0.2s both; }
+.visionneuse figure { display: grid; place-items: center; min-height: 0; padding: 4rem 1rem 0; }
+.visionneuse img { width: auto; max-width: 100%; max-height: calc(100dvh - 9rem); object-fit: contain; }
+.visionneuse img.charge { opacity: 0; }
+.visionneuse-bas {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem var(--marge) 1.25rem;
+}
+.visionneuse-legende { font: 400 1.1rem/1.2 var(--titres); }
+.visionneuse-nav { display: flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; color: var(--gris); }
+.visionneuse-nav[hidden] { display: none; }
+.visionneuse button {
+  display: grid; place-items: center; width: 3rem; height: 3rem;
+  background: transparent; color: var(--ebene); border: 0;
+  font: inherit; cursor: pointer; transition: color 0.2s;
+}
+.visionneuse button:hover { color: var(--sous-bois); }
+.visionneuse-fermer { position: absolute; top: 0.75rem; right: calc(var(--marge) - 1rem); }
+.visionneuse-avant .fleche { transform: scaleX(-1); }
+.croix { position: relative; width: 1rem; height: 1rem; }
+.croix::before, .croix::after {
+  content: ""; position: absolute; left: 50%; top: -15%; width: 1.5px; height: 130%; background: currentColor;
+}
+.croix::before { transform: rotate(45deg); }
+.croix::after { transform: rotate(-45deg); }
+
+/* ---------- Contact ---------- */
+
+.contact { display: grid; gap: clamp(2.5rem, 7vw, 4rem); padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.contact .chapo { margin-top: 1.1rem; }
+
+.formulaire { display: grid; gap: 2rem; }
+.champs-2 { display: grid; gap: 2rem 1.75rem; }
+.champ { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.champ[hidden] { display: none; }
+label, legend { padding: 0; font: 500 0.7rem/1.4 var(--texte); letter-spacing: 0.16em; text-transform: uppercase; }
+.facultatif { letter-spacing: 0.06em; text-transform: none; font-weight: 400; color: var(--gris); }
+.aide { color: var(--gris); font-size: 0.84rem; }
+.aide a:hover { color: var(--sous-bois); }
+
+/* Des champs réduits à une ligne d'écriture */
+input[type="text"], input[type="tel"], input[type="email"], textarea {
+  width: 100%; padding: 0.55rem 0 0.7rem;
+  font: 400 1.05rem/1.5 var(--texte); color: var(--ebene);
+  background: transparent; border: 0; border-bottom: 1px solid var(--trait); border-radius: 0;
+  transition: border-color 0.2s;
+}
+textarea { min-height: 9rem; resize: vertical; }
+input[type="text"]:focus-visible, input[type="tel"]:focus-visible, input[type="email"]:focus-visible, textarea:focus-visible {
+  outline: none; border-color: var(--sous-bois); box-shadow: 0 1px 0 var(--sous-bois);
+}
+
+.reponse { gap: 1.1rem; }
+.choix { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choix label { position: relative; font: 400 0.92rem/1.3 var(--texte); letter-spacing: 0; text-transform: none; }
+.choix input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choix span { display: block; padding: 0.6rem 1.15rem; border: 1px solid var(--trait); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.choix input:checked + span { background: var(--ebene); border-color: var(--ebene); color: var(--pierre); }
+.choix input:focus-visible + span { outline: 2px solid var(--sous-bois); outline-offset: 4px; }
+
+input[type="file"] { width: 100%; margin-top: 0.5rem; font: inherit; font-size: 0.9rem; color: var(--gris); }
+input[type="file"]::file-selector-button {
+  margin-right: 1rem; padding: 0.6rem 1.15rem;
+  font: inherit; color: var(--ebene);
+  background: transparent; border: 1px solid var(--trait); border-radius: 0; cursor: pointer;
+}
+
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.bouton {
+  display: inline-block; padding: 1.05rem 2.4rem;
+  font: 600 0.74rem/1 var(--texte); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--pierre); background: var(--ebene); border: 0; border-radius: 0; cursor: pointer;
+  transition: background 0.2s;
+}
+.bouton:hover { background: var(--sous-bois); }
+.bouton[disabled] { opacity: 0.6; cursor: progress; }
+
+.erreur { color: #9c3b26; }
+
+.a-cote { display: grid; gap: clamp(2rem, 5vw, 3rem); align-content: start; }
+.a-savoir li { padding-block: 1.05rem; border-top: 1px solid var(--filet); color: var(--gris); font-size: 0.95rem; }
+.a-savoir li:last-child { border-bottom: 1px solid var(--filet); }
+.coordonnees { display: grid; gap: 0.4rem; }
+.coordonnees a { text-decoration: none; }
+.coordonnees a:hover { color: var(--sous-bois); }
+.coordonnees-grand { font: 400 clamp(1.6rem, 2.6vw, 2.1rem)/1.15 var(--titres); }
+.coordonnees li:last-child { margin-top: 0.35rem; color: var(--gris); font-size: 0.9rem; }
+
+.merci { padding: clamp(1.75rem, 4vw, 2.5rem); border: 1px solid var(--filet); scroll-margin-top: 6rem; }
+.merci h2 { margin-top: 1rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.merci p { margin-top: 0.8rem; }
+.merci > :first-child { margin-top: 0; }
+.note { color: var(--gris); font-size: 0.88rem; }
+
+/* ---------- Pages de texte ---------- */
+
+.texte > * { max-width: 42rem; }
+.texte h2 { margin-top: 2.75rem; font-size: 1.5rem; scroll-margin-top: 6rem; }
+.texte p { margin-top: 0.85rem; }
+.texte a:hover { color: var(--sous-bois); }
+
+/* Les cadres des photos gardent l'image à l'intérieur quand elle s'approche. */
+.plein, .paire-photos > span, .carte-photo, .vue, #a-propos figure { overflow: hidden; }
+
+/* ---------- Écrans plus larges ---------- */
+
+@media (min-width: 36rem) {
+  .champs-2 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 40rem) {
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Au-dessus de 43rem l'en-tête tient sur une ligne : il reste en haut de l'écran. */
+@media (min-width: 43.01rem) {
+  html { scroll-padding-top: 5rem; }
+  .entete { position: sticky; top: 0; z-index: 20; }
+}
+
+@media (min-width: 48rem) {
+  .pied-grille { grid-template-columns: 1.3fr 1.3fr 1fr; }
+
+  /* L'ouverture remplit le reste du premier écran. */
+  .plein img { aspect-ratio: auto; height: clamp(24rem, 100svh - 17rem, 62rem); }
+
+  /* Fiche : deux colonnes de photos entières, celle de droite descendue d'un cran. */
+  .vues {
+    --decalage: clamp(4rem, 13vw, 11rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--colonnes); align-items: start;
+    padding-bottom: var(--decalage);
+  }
+  .vue:nth-child(even) { position: relative; top: var(--decalage); }
+  /* Une seule photo : entière, au milieu, à la hauteur de l'écran. */
+  .vues-seule { display: flex; justify-content: center; padding-bottom: 0; }
+  .vues-seule .vue img { width: auto; max-height: min(86svh, 60rem); }
+}
+
+@media (min-width: 62rem) {
+  /* Accueil : les deux photos à gauche, la légende à droite, en bas. */
+  .paire { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .paire-photos { height: min(70svh, 44rem, (100vw - 2 * var(--marge) - 19rem) / var(--somme)); }
+  .paire-photos > span { flex: none; height: 100%; aspect-ratio: var(--r); }
+
+  .bloc { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .bloc .etiquette { grid-column: 1 / span 3; padding-top: 0.6rem; }
+  .bloc .enonce { grid-column: 4 / span 8; }
+  .bloc-photo .bloc-texte { grid-column: 4 / span 5; }
+  .bloc-photo .bloc-texte .enonce { max-width: none; }
+  .bloc-photo figure { grid-column: 9 / span 4; width: 100%; margin-top: 0; }
+
+  .fiche-ligne { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .fiche-ligne h1 { grid-column: 1 / span 6; }
+  .fiche-meta { grid-column: 8 / span 5; padding-top: 0.5rem; }
+
+  .contact { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .contact-formulaire { grid-column: 2; grid-row: 1 / span 2; padding-top: 0.6rem; }
+  .a-cote { grid-column: 1; }
+}
+
+/* ---------- Téléphone ---------- */
+
+/* Accueil : une seule photo par projet. */
+@media (max-width: 35.99rem) {
+  .paire-photos > span { flex: 1 1 0%; }
+  .paire-photos > span + span { display: none; }
+}
+
+/* Sous 43rem le menu passe sous le logo, sur toute la largeur : les quatre entrées restent visibles, Contact compris. */
+@media (max-width: 43rem) {
+  .entete-cadre { padding-block: 0.8rem 0.4rem; }
+  .pic { width: 2.1rem; }
+  .menu {
+    width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0.6rem;
+    font-size: clamp(0.8rem, 3.8vw, 0.95rem); white-space: nowrap;
+  }
+  .voisins { flex-direction: column; }
+  .voisin { max-width: none; }
+}
+
+/* ---------- Mouvement ----------
+   Seulement quand js/mouvement.js a posé la classe « mouvement » sur <html>, donc jamais chez qui a demandé
+   à réduire les animations. Peu de choses, toutes lentes et une seule fois : rien ne tourne en boucle. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* D'une page à l'autre : un fondu court ; la photo cliquée (nommée « photo » par le script)
+     s'agrandit jusqu'à devenir la première photo de la fiche, et l'inverse au retour. L'en-tête ne bouge pas. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
+  .entete { view-transition-name: entete; }
+  ::view-transition-group(photo) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1); }
+  ::view-transition-old(photo), ::view-transition-new(photo) { height: 100%; object-fit: cover; }
+}
+
+@keyframes monte { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes ouvre { from { opacity: 0; clip-path: inset(9% 7%); } to { clip-path: inset(0); } }
+@keyframes approche { from { opacity: 0; scale: 0.97; } }
+
+/* Accueil, à l'arrivée : le titre monte, puis le cadre de la grande photo s'ouvre. */
+.mouvement .ouverture-texte > * { animation: monte 1s var(--doux) backwards; }
+.mouvement .ouverture .chapo { animation-delay: 0.12s; }
+.mouvement .plein { animation: ouvre 1.5s var(--doux) 0.15s backwards; }
+.mouvement .ouverture-bas { animation: monte 1s var(--doux) 0.8s backwards; }
+.mouvement .plein.morphe { animation: none; }
+
+/* La grande photo glisse plus lentement que la page quand on descend (navigateurs qui le permettent). */
+@supports (animation-timeline: view()) {
+  @keyframes glisse { to { translate: 0 28%; } }
+  .mouvement .plein { view-timeline: --plein block; }
+  .mouvement .plein img { animation: glisse linear both; animation-timeline: --plein; animation-range: exit 0% exit 100%; }
+}
+
+/* Textes et photos se dévoilent en entrant à l'écran : les textes montent, les photos se découvrent de bas en haut.
+   Des animations plutôt que des transitions : une fois finies, elles ne laissent rien (le contour du focus clavier reste entier). */
+@keyframes devoile { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes decouvre { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes recule { from { scale: 1.12; } }
+.mouvement [data-r="texte"]:not(.revele) { opacity: 0; }
+.mouvement [data-r="photo"]:not(.revele) { clip-path: inset(100% 0 0 0); }
+.mouvement [data-r].revele { animation: devoile 1.1s var(--doux) backwards; animation-delay: calc(var(--i, 0) * 0.09s); }
+.mouvement [data-r="photo"].revele { animation-name: decouvre; animation-duration: 1.3s; }
+.mouvement [data-r="photo"].revele img { animation: recule 1.8s var(--doux) backwards; animation-delay: calc(var(--i, 0) * 0.09s); }
+.mouvement [data-r].morphe, .mouvement [data-r].morphe img { animation: none; }
+
+/* Au survol : la photo s'approche à peine, la flèche avance d'un pas. */
+@media (hover: hover) {
+  .mouvement .paire img, .mouvement .carte-photo img, .mouvement .vue img { transition: transform 1s var(--doux); }
+  .mouvement .paire:hover img, .mouvement .carte:hover .carte-photo img, .mouvement .vue:hover img { transform: scale(1.035); }
+  .mouvement .fleche { transition: translate 0.4s var(--doux); }
+  .mouvement .lien:hover .fleche, .mouvement .paire:hover .paire-voir .fleche,
+  .mouvement .voisin-suivant:hover .fleche, .mouvement .appel h2 a:hover .fleche { translate: 0.3em 0; }
+  .mouvement .voisin-precedent:hover .fleche, .mouvement .retour:hover .fleche { translate: -0.3em 0; }
+}
+
+/* L'en-tête s'efface quand on descend, revient dès qu'on remonte (js/site.js pose « cachee »). */
+@media (min-width: 43.01rem) {
+  .mouvement .entete { transition: translate 0.5s var(--doux); }
+  .mouvement .entete.cachee { translate: 0 -100%; }
+}
+
+.mouvement .visionneuse[open] figure { animation: approche 0.5s var(--doux) backwards; }

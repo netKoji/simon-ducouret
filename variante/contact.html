@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Simon Ducouret</title>
+<meta name="description" content="Parlons de votre projet de cuisine, de bibliothèque ou de mobilier sur mesure à Marseille et aux alentours. Devis et premier déplacement gratuits.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f1e9">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="expect" href="#contenu" blocking="render">
+<script src="js/mouvement.js"></script>
+</head>
+<body>
+<p class="bandeau-maquette">Maquette de travail · site en cours de préparation</p>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete-cadre cadre">
+    <a class="marque" href="index.html" aria-label="Simon Ducouret, retour à l’accueil">
+      <span class="pic" aria-hidden="true"></span>
+      <span class="marque-nom">Simon Ducouret</span>
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="realisations.html">Réalisations</a>
+      <a href="index.html#savoir-faire">Savoir-faire</a>
+      <a href="index.html#a-propos">À propos</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="contact cadre">
+  <div class="contact-tete" data-r="texte">
+    <h1>Parlons de votre projet</h1>
+    <p class="chapo">Quelle pièce souhaitez-vous aménager ? Dites-moi où se situe votre projet et ce que vous avez en tête. Vous pouvez joindre une photo, un croquis ou un plan.</p>
+  </div>
+
+  <div class="contact-formulaire" data-r="texte">
+    <form id="message" class="formulaire" method="post" enctype="multipart/form-data"
+          data-merci-titre="Merci, j’ai bien reçu votre message." data-merci-texte="Je vous recontacterai pour échanger sur votre projet." data-email="simonducouretm13@gmail.com">
+      <div class="champs-2">
+        <p class="champ">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+        </p>
+        <p class="champ">
+          <label for="commune">Commune</label>
+          <input id="commune" name="commune" type="text" autocomplete="address-level2" required>
+        </p>
+      </div>
+
+      <p class="champ">
+        <label for="texte">Votre message</label>
+        <textarea id="texte" name="message" rows="7" required></textarea>
+      </p>
+
+      <fieldset class="champ reponse">
+        <legend>Comment préférez-vous que je vous réponde&nbsp;?</legend>
+        <div class="choix">
+          <label><input type="radio" id="par-telephone" name="reponse" value="Téléphone" checked><span>Par téléphone</span></label>
+          <label><input type="radio" id="par-email" name="reponse" value="E-mail"><span>Par e-mail</span></label>
+        </div>
+        <p class="champ" data-moyen="Téléphone">
+          <label for="telephone">Votre numéro de téléphone</label>
+          <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel">
+        </p>
+        <p class="champ" data-moyen="E-mail">
+          <label for="email">Votre adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+        </p>
+      </fieldset>
+
+      <p class="champ">
+        <label for="piece">Photo, croquis ou plan <span class="facultatif">(facultatif)</span></label>
+        <input id="piece" name="piece_jointe" type="file" accept="image/*,.pdf" aria-describedby="aide-piece">
+        <span class="aide" id="aide-piece">Un fichier, image ou PDF, de <span data-taille-max>10</span>&nbsp;Mo au maximum.</span>
+      </p>
+
+      <p class="piege" aria-hidden="true">
+        <label for="site-web">Ne pas remplir ce champ</label>
+        <input id="site-web" name="site_web" type="text" tabindex="-1" autocomplete="off">
+      </p>
+
+      <p class="envoi"><button class="bouton" type="submit">Envoyer</button></p>
+      <p class="aide">Vos informations servent uniquement à répondre à votre message. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
+    </form>
+  </div>
+
+  <aside class="a-cote" data-r="texte" aria-label="Bon à savoir">
+    <ul class="a-savoir">
+      <li>Le devis et le premier déplacement sont gratuits. La visite permet de prendre les mesures et de choisir les matériaux.</li>
+      <li>Les plans et vues 3D sont réalisés après signature du devis. Leur prix figure sur le devis avant engagement.</li>
+    </ul>
+    <ul class="coordonnees">
+      <li><a class="coordonnees-grand" href="tel:+33635512769">06 35 51 27 69</a></li>
+      <li><a href="mailto:simonducouretm13@gmail.com">simonducouretm13@gmail.com</a></li>
+      <li>Sur rendez-vous, en déplacement à Marseille et aux alentours.</li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="pied">
+  <div class="pied-grille cadre">
+    <div>
+      <a class="marque" href="index.html" aria-label="Simon Ducouret, retour à l’accueil">
+        <span class="pic" aria-hidden="true"></span>
+        <span class="marque-nom">Simon Ducouret</span>
+      </a>
+      <p class="pied-mot">Menuisier agenceur à Marseille</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="tel:+33635512769">06 35 51 27 69</a></li>
+        <li><a href="mailto:simonducouretm13@gmail.com">simonducouretm13@gmail.com</a></li>
+        <li>Sur rendez-vous, en déplacement à Marseille et aux alentours.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Voir aussi</h2>
+      <ul>
+        <li>Lire les avis Google <mark class="a-completer">lien à fournir</mark></li>
+        <li><a href="https://www.instagram.com/simon.ducouret/" rel="noopener">Instagram</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pied-bas cadre">© 2026 Simon Ducouret</p>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
