@@ -374,9 +374,26 @@ input[type="file"]::file-selector-button {
 
 /* ---------- Téléphone ---------- */
 
-/* Sous 43rem le menu passe sous le logo, sur toute la largeur : les quatre entrées restent visibles, Contact compris. */
+/* Sous 43rem le menu passe sous le logo, sur toute la largeur : les cinq entrées restent visibles, Contact compris. */
 @media (max-width: 43rem) {
   .entete-cadre { padding-block: 0.8rem 0.55rem; }
   .pic { width: 2.1rem; }
   .menu { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0.6rem; font-size: clamp(0.75rem, 3.6vw, 0.92rem); white-space: nowrap; }
 }
+
+/* Sous 28rem les cinq entrées ne tiennent plus sur une ligne : deux lignes, rangées en trois colonnes. */
+@media (max-width: 28rem) {
+  .menu { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 0 0.6rem; font-size: 0.92rem; }
+}
+
+/* ---------- Galerie : photos entières, en rangées de même hauteur ----------
+   Chaque photo prend une largeur proportionnelle à la sienne (--r : largeur / hauteur, posé par outils/construire.js),
+   si bien qu'une rangée garde la même hauteur sans rien recadrer. Sur téléphone : une colonne, photos entières. */
+.mur { display: grid; gap: clamp(0.75rem, 1.4vw, 1rem); margin-top: clamp(1.75rem, 4vw, 3rem); }
+@media (min-width: 36rem) {
+  .mur { --rang: clamp(12rem, 30vw, 21rem); display: flex; flex-wrap: wrap; }
+  .mur .vue { flex: var(--r) var(--r) calc(var(--r) * var(--rang)); }
+  .mur::after { content: ""; flex: 999 1 0; } /* la dernière rangée garde sa hauteur au lieu de s'étirer */
+}
+.mur .vue img { transition: transform 0.9s var(--courbe); }
+@media (hover: hover) { .mur .vue:hover img { transform: scale(1.03); } }
